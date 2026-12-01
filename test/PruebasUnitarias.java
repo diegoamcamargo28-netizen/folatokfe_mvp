@@ -57,6 +57,19 @@ public class PruebasUnitarias {
         r.guardar(new CompraACredito(d, bd("10"), "F-001", prov, fin));
         Probador.check("U09", "Camino 5: mismo proveedor y referencia (otro uso de mayúsculas)", "true", String.valueOf(r.existeReferencia(prov, "f-001")));
 
+        // ---- 3. Valores límite y defectos encontrados ----
+        LocalDate hoy = LocalDate.now();
+        Probador.check("U10", "Límite: la fecha de hoy es válida", "sin excepción", Probador.excepcion(() -> new Ingreso(hoy, bd("1"), "venta", admin)));
+        Probador.check("U11", "Límite: el monto mínimo 0,01 es válido", "sin excepción", Probador.excepcion(() -> new Gasto(d, bd("0.01"), "Otro", admin)));
+        CompraACredito cb = new CompraACredito(d, bd("100"), "F-B", prov, fin);
+        Probador.check("U12", "Límite: pagar el mismo día de la compra es válido", "sin excepción", Probador.excepcion(() -> cb.marcarComoPagada(d)));
+        CompraACredito cb2 = new CompraACredito(d, bd("100"), "F-B2", prov, fin);
+        Probador.checkDefecto("U13", "BUG-01", "Pagar con fecha anterior a la compra debe rechazarse",
+                "IAE: La fecha de pago no puede ser anterior a la fecha de la compra", Probador.excepcion(() -> cb2.marcarComoPagada(d.minusDays(1))));
+        BalanceService balance = new BalanceService(new RepositorioEnMemoria());
+        Probador.checkDefecto("U14", "BUG-02", "Consultar el balance con usuario nulo debe dar un mensaje claro",
+                "IAE: El usuario es obligatorio", Probador.excepcion(() -> balance.calcular(YearMonth.of(2026, 3), null)));
+
         Probador.resumen("PruebasUnitarias");
     }
 }
