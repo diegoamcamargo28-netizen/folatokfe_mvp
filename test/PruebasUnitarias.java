@@ -64,7 +64,7 @@ public class PruebasUnitarias {
         CompraACredito cb = new CompraACredito(d, bd("100"), "F-B", prov, fin);
         Probador.check("U12", "Límite: pagar el mismo día de la compra es válido", "sin excepción", Probador.excepcion(() -> cb.marcarComoPagada(d)));
         CompraACredito cb2 = new CompraACredito(d, bd("100"), "F-B2", prov, fin);
-        Probador.checkDefecto("U13", "BUG-01", "Pagar con fecha anterior a la compra debe rechazarse",
+        Probador.check("U13", "Pagar con fecha anterior a la compra debe rechazarse",
                 "IAE: La fecha de pago no puede ser anterior a la fecha de la compra", Probador.excepcion(() -> cb2.marcarComoPagada(d.minusDays(1))));
         BalanceService balance = new BalanceService(new RepositorioEnMemoria());
         Probador.checkDefecto("U14", "BUG-02", "Consultar el balance con usuario nulo debe dar un mensaje claro",
