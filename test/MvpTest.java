@@ -85,5 +85,6 @@ public class MvpTest {
 
         System.out.println("-".repeat(150));
         System.out.println("Resumen: " + pass + " pasan, " + fail + " fallan, " + (pass + fail) + " casos.");
+        if (fail > 0) System.exit(1);
     }
 }
