@@ -11,7 +11,7 @@ public class ComprasCreditoService {
     }
 
     public CompraACredito registrar(long proveedorId, LocalDate fecha, BigDecimal monto, String referencia, Usuario usuario) {
-        exigirUsuario(usuario);
+        Validaciones.exigirUsuario(usuario);
         Proveedor proveedor = buscarProveedor(proveedorId);
         String referenciaLimpia = limpiarReferencia(referencia);
         exigirReferenciaNoRepetida(proveedor, referenciaLimpia);
@@ -23,10 +23,6 @@ public class ComprasCreditoService {
 
     public void marcarPagada(CompraACredito compra, LocalDate fechaPago) {
         compra.marcarComoPagada(fechaPago);
-    }
-
-    private static void exigirUsuario(Usuario usuario) {
-        if (usuario == null) throw new IllegalArgumentException("El usuario es obligatorio");
     }
 
     private Proveedor buscarProveedor(long proveedorId) {
