@@ -22,6 +22,8 @@ public class CompraACredito extends Movimiento {
     public void marcarComoPagada(LocalDate fechaPago) {
         if (estaPagada()) throw new IllegalStateException("La compra ya está pagada");
         exigirFechaNoFutura(fechaPago, "La fecha de pago no puede ser futura");
+        if (fechaPago.isBefore(getFecha()))
+            throw new IllegalArgumentException("La fecha de pago no puede ser anterior a la fecha de la compra");
         this.estado = EstadoCompra.PAGADA;
         this.fechaPago = fechaPago;
     }
