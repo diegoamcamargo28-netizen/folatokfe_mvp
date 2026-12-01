@@ -2,25 +2,27 @@ import java.math.BigDecimal;
 import java.time.YearMonth;
 
 public class BalanceService {
-    private final MovimientoRepositorio repo;
+    private final MovimientoRepositorio movimientos;
 
-    public BalanceService(MovimientoRepositorio repo) { this.repo = repo; }
+    public BalanceService(MovimientoRepositorio movimientos) { this.movimientos = movimientos; }
 
-    // calcula el balance del mes
-    public Balance calcular(YearMonth mes, Usuario u) {
-        if (!u.tieneRol(Rol.GERENTE)) throw new SecurityException("Solo el gerente puede consultar el balance");
-        BigDecimal i = BigDecimal.ZERO;
-        BigDecimal e = BigDecimal.ZERO;
-        BigDecimal inv = BigDecimal.ZERO;
-        for (Movimiento m : repo.todos()) {
-            // solo los del mes
-            if (m.getFecha().getYear() == mes.getYear() && m.getFecha().getMonthValue() == mes.getMonthValue()) {
-                Contribucion c = m.contribucion();
-                i = i.add(c.ingreso());
-                e = e.add(c.egreso());
-                inv = inv.add(c.inversion());
-            }
+    public Balance calcular(YearMonth mes, Usuario usuario) {
+        exigirGerente(usuario);
+        BigDecimal ingresos = BigDecimal.ZERO;
+        BigDecimal egresos = BigDecimal.ZERO;
+        BigDecimal inversiones = BigDecimal.ZERO;
+        for (Movimiento movimiento : movimientos.todos()) {
+            if (!movimiento.perteneceA(mes)) continue;
+            Contribucion aporte = movimiento.contribucion();
+            ingresos = ingresos.add(aporte.ingreso());
+            egresos = egresos.add(aporte.egreso());
+            inversiones = inversiones.add(aporte.inversion());
         }
-        return new Balance(mes, i, e, inv);
+        return new Balance(mes, ingresos, egresos, inversiones);
+    }
+
+    private static void exigirGerente(Usuario usuario) {
+        if (!usuario.tieneRol(Rol.GERENTE))
+            throw new SecurityException("Solo el gerente puede consultar el balance");
     }
 }

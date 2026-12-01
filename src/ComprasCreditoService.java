@@ -1,36 +1,47 @@
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.Optional;
 
 public class ComprasCreditoService {
-    private final ProveedorRepositorio provRepo;
-    private final CompraRepositorio compraRepo;
+    private final ProveedorRepositorio proveedores;
+    private final CompraRepositorio compras;
 
-    public ComprasCreditoService(ProveedorRepositorio provRepo, CompraRepositorio compraRepo) {
-        this.provRepo = provRepo;
-        this.compraRepo = compraRepo;
+    public ComprasCreditoService(ProveedorRepositorio proveedores, CompraRepositorio compras) {
+        this.proveedores = proveedores;
+        this.compras = compras;
     }
 
-    // Registra una compra a crédito
-    public CompraACredito registrar(long id, LocalDate f, BigDecimal m, String ref, Usuario u) {
-        // verificar que el usuario no sea nulo
-        if (u == null) { throw new IllegalArgumentException("El usuario es obligatorio"); }
-        // buscar el proveedor
-        Optional<Proveedor> p = provRepo.buscarPorId(id);
-        if (p.isEmpty()) { throw new IllegalArgumentException("El proveedor no existe"); }
-        // verificar la referencia
-        if (ref == null || ref.isBlank()) { throw new IllegalArgumentException("La referencia es obligatoria"); }
-        boolean dup = compraRepo.existeReferencia(p.get(), ref.trim());
-        if (dup) { throw new IllegalArgumentException("Ya existe una compra con esa referencia para el proveedor"); }
-        // crear la compra
-        CompraACredito c = new CompraACredito(f, m, ref.trim(), p.get(), u);
-        System.out.println("DEBUG compra creada " + c.getReferencia());
-        compraRepo.guardar(c);
-        return c;
+    public CompraACredito registrar(long proveedorId, LocalDate fecha, BigDecimal monto, String referencia, Usuario usuario) {
+        exigirUsuario(usuario);
+        Proveedor proveedor = buscarProveedor(proveedorId);
+        String referenciaLimpia = limpiarReferencia(referencia);
+        exigirReferenciaNoRepetida(proveedor, referenciaLimpia);
+
+        CompraACredito compra = new CompraACredito(fecha, monto, referenciaLimpia, proveedor, usuario);
+        compras.guardar(compra);
+        return compra;
     }
 
-    // marca la compra como pagada
-    public void marcarPagada(CompraACredito c, LocalDate fp) {
-        c.marcarComoPagada(fp);
+    public void marcarPagada(CompraACredito compra, LocalDate fechaPago) {
+        compra.marcarComoPagada(fechaPago);
+    }
+
+    private static void exigirUsuario(Usuario usuario) {
+        if (usuario == null) throw new IllegalArgumentException("El usuario es obligatorio");
+    }
+
+    private Proveedor buscarProveedor(long proveedorId) {
+        return proveedores.buscarPorId(proveedorId)
+                .orElseThrow(() -> new IllegalArgumentException("El proveedor no existe"));
+    }
+
+    private static String limpiarReferencia(String referencia) {
+        if (referencia == null || referencia.isBlank())
+            throw new IllegalArgumentException("La referencia es obligatoria");
+        return referencia.trim();
+    }
+
+    private void exigirReferenciaNoRepetida(Proveedor proveedor, String referencia) {
+        if (compras.existeReferencia(proveedor, referencia))
+            throw new IllegalArgumentException("Ya existe una compra con esa referencia para el proveedor");
     }
 }
