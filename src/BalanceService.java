@@ -1,5 +1,4 @@
 import java.math.BigDecimal;
-import java.util.Objects;
 import java.time.YearMonth;
 
 public class BalanceService {
@@ -23,7 +22,7 @@ public class BalanceService {
     }
 
     private static void exigirGerente(Usuario usuario) {
-        Objects.requireNonNull(usuario, "El usuario es obligatorio");
+        Validaciones.exigirUsuario(usuario);
         if (!usuario.tieneRol(Rol.GERENTE))
             throw new SecurityException("Solo el gerente puede consultar el balance");
     }
