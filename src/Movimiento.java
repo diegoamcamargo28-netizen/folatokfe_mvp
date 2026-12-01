@@ -17,5 +17,7 @@ public abstract class Movimiento {
     public BigDecimal getMonto() { return monto; }
     public Usuario getRegistradoPor() { return registradoPor; }
 
+    public boolean perteneceA(YearMonth mes) { return YearMonth.from(fecha).equals(mes); }
+
     public abstract Contribucion contribucion();
 }
