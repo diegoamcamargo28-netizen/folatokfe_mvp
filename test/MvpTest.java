@@ -75,6 +75,14 @@ public class MvpTest {
         r3.guardar(new Gasto(LocalDate.of(2026, 5, 2), bd("700000"), "Otro", admin));
         check("B08", "Pérdida: utilidad negativa", "utilidad=-200000", "utilidad=" + new BalanceService(r3).calcular(YearMonth.of(2026, 5), gerente).utilidad().toPlainString());
 
+        RepositorioEnMemoria r4 = new RepositorioEnMemoria();
+        MovimientoService movs = new MovimientoService(r4);
+        Ingreso ing = movs.registrarIngreso(d, bd("50000"), "Pedido 30 galletas", admin);
+        check("N01", "Registrar ingreso válido lo guarda", "guardados=1|50000", "guardados=" + r4.todos().size() + "|" + ing.getMonto().toPlainString());
+        check("N02", "Ingreso con monto -5000 se rechaza", "IAE: El monto debe ser mayor a 0", excepcion(() -> movs.registrarIngreso(d, bd("-5000"), "x", admin)));
+        check("N03", "Tras el rechazo no se guardó nada más", "guardados=1", "guardados=" + r4.todos().size());
+        check("N04", "Registrar con usuario nulo", "IAE: El usuario es obligatorio", excepcion(() -> movs.registrarGasto(d, bd("100"), "Otro", null)));
+
         System.out.println("-".repeat(150));
         System.out.println("Resumen: " + pass + " pasan, " + fail + " fallan, " + (pass + fail) + " casos.");
     }
