@@ -22,6 +22,7 @@ public class BalanceService {
     }
 
     private static void exigirGerente(Usuario usuario) {
+        Validaciones.exigirUsuario(usuario);
         if (!usuario.tieneRol(Rol.GERENTE))
             throw new SecurityException("Solo el gerente puede consultar el balance");
     }
