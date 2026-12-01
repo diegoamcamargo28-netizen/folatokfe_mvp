@@ -23,7 +23,6 @@ public class CompraACredito extends Movimiento {
     public boolean estaPendiente() { return estado.equals("pendiente"); }
     public boolean estaPagada() { return estado.equals("pagada"); }
 
-    // marca la compra como pagada
     public void marcarComoPagada(LocalDate fechaPago) {
         if (estado.equals("pagada")) throw new IllegalStateException("La compra ya está pagada");
         if (fechaPago == null || fechaPago.isAfter(LocalDate.now()))
