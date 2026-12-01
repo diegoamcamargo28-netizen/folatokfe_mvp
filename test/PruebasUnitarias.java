@@ -45,6 +45,18 @@ public class PruebasUnitarias {
         Probador.check("U04", "Stub: proveedor inexistente", "IAE: El proveedor no existe",
                 Probador.excepcion(() -> new ComprasCreditoService(new ProveedorStub(null), new CompraMock(false)).registrar(9, d, bd("100"), "F", fin)));
 
+        // ---- 2. Caja blanca: RepositorioEnMemoria.existeReferencia, V(G) = 5 (for + if + 2 operadores &&) ----
+        RepositorioEnMemoria r = new RepositorioEnMemoria();
+        Probador.check("U05", "Camino 1: lista vacía", "false", String.valueOf(r.existeReferencia(prov, "F-001")));
+        r.guardar(new Ingreso(d, bd("10"), "venta", admin));
+        Probador.check("U06", "Camino 2: hay movimientos pero ninguno es una compra", "false", String.valueOf(r.existeReferencia(prov, "F-001")));
+        r.guardar(new CompraACredito(d, bd("10"), "F-001", new Proveedor(2, "Otro proveedor"), fin));
+        Probador.check("U07", "Camino 3: compra de otro proveedor con la misma referencia", "false", String.valueOf(r.existeReferencia(prov, "F-001")));
+        r.guardar(new CompraACredito(d, bd("10"), "F-002", prov, fin));
+        Probador.check("U08", "Camino 4: mismo proveedor, otra referencia", "false", String.valueOf(r.existeReferencia(prov, "F-001")));
+        r.guardar(new CompraACredito(d, bd("10"), "F-001", prov, fin));
+        Probador.check("U09", "Camino 5: mismo proveedor y referencia (otro uso de mayúsculas)", "true", String.valueOf(r.existeReferencia(prov, "f-001")));
+
         Probador.resumen("PruebasUnitarias");
     }
 }
