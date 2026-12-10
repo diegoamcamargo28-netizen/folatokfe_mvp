@@ -1,0 +1,51 @@
+*   10c43b5 (HEAD -> main) Merge pull request #9 from docs/demo-day
+|\  
+| * 2f90275 docs: agregar la demostración del flujo crítico (DemoMvp) y su salida real
+|/  
+*   d72b011 (tag: v0.1.1) Merge pull request #8 from fix/bug-02-usuario-nulo
+|\  
+| * 6dbc377 fix(BUG-02): reutilizar Validaciones.exigirUsuario para lanzar IllegalArgumentException
+| * fcbc8bb fix(BUG-02): validar el usuario nulo con Objects.requireNonNull (primer intento)
+|/  
+*   b36f385 Merge pull request #7 from fix/bug-01-fecha-pago-anterior
+|\  
+| * c116c38 fix(BUG-01): rechazar una fecha de pago anterior a la fecha de la compra
+|/  
+*   7788d0b Merge pull request #6 from ci/pipeline-github-actions
+|\  
+| * 4a78917 ci: agregar scripts/ci.sh (build, lint, test) y el workflow de GitHub Actions
+| * 30b0793 test: MvpTest devuelve un código de salida distinto de cero cuando una prueba falla
+|/  
+*   16ebba2 Merge pull request #5 from test/suite-fpi14
+|\  
+| * 35b81e2 docs: registrar BUG-01 y BUG-02 detectados por la suite
+| * f0cac11 test: caja negra trazada a los criterios Gherkin de la FPI-06 (CN-01 a CN-11)
+| * 31e998b test: valores límite y dos defectos conocidos BUG-01 y BUG-02 (U10 a U14)
+| * 3aa97b8 test: caja blanca del camino básico para existeReferencia, V(G)=5 (U05 a U09)
+| * 92ce389 test: agregar Probador y pruebas unitarias con Stub y Mock (U01 a U04)
+|/  
+*   8673c5b (tag: v0.1.0) Merge pull request #4 from fix/respaldo-ahorrar-disco (conflicto resuelto: se mantiene 7)
+|\  
+| * 62ae007 fix: reducir a 3 las copias de respaldo para ahorrar espacio en disco
+* |   0eeff24 Merge pull request #3 from feature/respaldo-mas-copias
+|\ \  
+| |/  
+|/|   
+| * b16adeb feat(RNF-04): conservar 14 copias de respaldo para mayor seguridad
+|/  
+*   88529c1 Merge pull request #2 from feature/movimiento-service
+|\  
+| * 7557bed test: cubrir MovimientoService con los casos N01 a N04
+| * 0f801a8 feat(HU-01,HU-02,HU-03): agregar MovimientoService para registrar ingresos, gastos e inversiones
+| * a24b354 refactor: extraer Validaciones.exigirUsuario para reutilizarlo en los servicios
+|/  
+*   84ef587 Merge pull request #1 from refactor/clean-code-fpi12
+|\  
+| * 8afb13d refactor: reemplazar el estado String por la enumeración EstadoCompra
+| * 6bfb4a4 refactor: concentrar la validación RN-01 en el constructor de Movimiento
+| * 17f0b6a refactor: mover el filtro por mes a Movimiento.perteneceA (Move Method)
+| * 8765522 refactor: extraer métodos y renombrar variables en ComprasCreditoService.registrar
+| * 3639e5f chore: eliminar salida de depuración y comentarios que repiten el código
+|/  
+* b282e57 chore: proteger main con hook local y documentar el flujo GitHub Flow
+* d94fb98 chore: línea base inicial del MVP (dominio y servicios con 23 pruebas)

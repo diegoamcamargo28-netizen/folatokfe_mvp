@@ -1,0 +1,29 @@
+U01   | Stub: registrar devuelve una compra pendiente con la referencia limpia| F-001|true                        | F-001|true                        | PASA
+U02   | Mock: guardar se llama exactamente 1 vez                        | 1                                 | 1                                 | PASA
+U03   | Mock: con referencia repetida no se guarda nada (RN-06)         | IAE: Ya existe una compra con esa referencia para el proveedor|0| IAE: Ya existe una compra con esa referencia para el proveedor|0| PASA
+U04   | Stub: proveedor inexistente                                     | IAE: El proveedor no existe       | IAE: El proveedor no existe       | PASA
+U05   | Camino 1: lista vacía                                           | false                             | false                             | PASA
+U06   | Camino 2: hay movimientos pero ninguno es una compra            | false                             | false                             | PASA
+U07   | Camino 3: compra de otro proveedor con la misma referencia      | false                             | false                             | PASA
+U08   | Camino 4: mismo proveedor, otra referencia                      | false                             | false                             | PASA
+U09   | Camino 5: mismo proveedor y referencia (otro uso de mayúsculas) | true                              | true                              | PASA
+U10   | Límite: la fecha de hoy es válida                               | sin excepción                     | sin excepción                     | PASA
+U11   | Límite: el monto mínimo 0,01 es válido                          | sin excepción                     | sin excepción                     | PASA
+U12   | Límite: pagar el mismo día de la compra es válido               | sin excepción                     | sin excepción                     | PASA
+U13   | Pagar con fecha anterior a la compra debe rechazarse            | IAE: La fecha de pago no puede ser anterior a la fecha de la compra| sin excepción                     | FALLA - DEFECTO CONOCIDO BUG-01
+U14   | Consultar el balance con usuario nulo debe dar un mensaje claro | IAE: El usuario es obligatorio    | EXC: NullPointerException         | FALLA - DEFECTO CONOCIDO BUG-02
+Resumen PruebasUnitarias: 12 pasan, 0 fallan, 2 defectos conocidos, 14 casos.
+(salida 0)
+CN-01 | HU-01 G1 (PU-01): ingreso de 50.000 suma 50.000 al mes          | ingresos=50000                    | ingresos=50000                    | PASA
+CN-02 | HU-01 G2 (PU-02): monto -5.000 se rechaza y el total no cambia  | IAE: El monto debe ser mayor a 0|50000| IAE: El monto debe ser mayor a 0|50000| PASA
+CN-03 | HU-01 G2 (PU-03): monto 0 o vacío se rechaza                    | IAE: El monto debe ser mayor a 0|IAE: El monto debe ser mayor a 0| IAE: El monto debe ser mayor a 0|IAE: El monto debe ser mayor a 0| PASA
+CN-04 | HU-02 G2 (PU-04): gasto sin categoría se rechaza                | IAE: Seleccione una categoría     | IAE: Seleccione una categoría     | PASA
+CN-05 | HU-02 G1 (PU-05): gasto de 120.000 suma 120.000 a los egresos   | egresos=120000                    | egresos=120000                    | PASA
+CN-06 | HU-04 G1 (PU-09): compra a crédito pendiente cuenta como egreso del mes| pendiente=true|egresos=420000     | pendiente=true|egresos=420000     | PASA
+CN-07 | HU-04 G2 (PU-10): al pagarla el egreso no se duplica            | pagada=true|egresos=420000        | pagada=true|egresos=420000        | PASA
+CN-08 | HU-05 G1 (PU-11): ingresos 1.000.000 y gastos 600.000           | utilidad=400000                   | utilidad=400000                   | PASA
+CN-09 | HU-05 G2 (PU-12): pérdida y mes sin movimientos                 | utilidad=-200000|0                | utilidad=-200000|0                | PASA
+CN-10 | RF-06 (PU-18): un empleado no puede consultar el balance        | SEC: Solo el gerente puede consultar el balance| SEC: Solo el gerente puede consultar el balance| PASA
+CN-11 | Regla de fechas (PU-21): ningún movimiento admite fecha futura  | IAE: La fecha no puede ser futura|IAE: La fecha no puede ser futura|IAE: La fecha no puede ser futura| IAE: La fecha no puede ser futura|IAE: La fecha no puede ser futura|IAE: La fecha no puede ser futura| PASA
+Resumen CajaNegraTest: 11 pasan, 0 fallan, 0 defectos conocidos, 11 casos.
+(salida 0)

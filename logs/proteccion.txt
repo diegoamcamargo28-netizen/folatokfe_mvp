@@ -1,0 +1,6 @@
+Hook pre-commit instalado.
+$ git commit -am "cambio directo en main"
+BLOQUEADO: no se permite hacer commit directo en main (línea base protegida).
+Cree una rama de corta vida: git switch -c feature/<tarea> y abra un Pull Request.
+(código de salida: 1)
+diferencias src vs v1: 0

@@ -1,0 +1,22 @@
+$ git merge --no-ff fix/respaldo-ahorrar-disco
+Auto-merging config/mvp.properties
+CONFLICT (content): Merge conflict in config/mvp.properties
+Automatic merge failed; fix conflicts and then commit the result.
+$ git status --short
+UU config/mvp.properties
+$ cat config/mvp.properties (con marcadores de conflicto)
+# Parámetros del MVP (RNF-03 y RNF-04). Cambiarlos exige una solicitud de cambio aprobada.
+intentos.maximos=5
+bloqueo.minutos=15
+<<<<<<< HEAD
+copias.conservadas=14
+=======
+copias.conservadas=3
+>>>>>>> fix/respaldo-ahorrar-disco
+--- config/mvp.properties resuelto ---
+# Parámetros del MVP (RNF-03 y RNF-04). Cambiarlos exige una solicitud de cambio aprobada.
+intentos.maximos=5
+bloqueo.minutos=15
+copias.conservadas=7
+--- verificación: sin marcadores ---
+0

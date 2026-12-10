@@ -1,0 +1,26 @@
+*   8673c5b (HEAD -> main, tag: v0.1.0) Merge pull request #4 from fix/respaldo-ahorrar-disco (conflicto resuelto: se mantiene 7)
+|\  
+| * 62ae007 fix: reducir a 3 las copias de respaldo para ahorrar espacio en disco
+* |   0eeff24 Merge pull request #3 from feature/respaldo-mas-copias
+|\ \  
+| |/  
+|/|   
+| * b16adeb feat(RNF-04): conservar 14 copias de respaldo para mayor seguridad
+|/  
+*   88529c1 Merge pull request #2 from feature/movimiento-service
+|\  
+| * 7557bed test: cubrir MovimientoService con los casos N01 a N04
+| * 0f801a8 feat(HU-01,HU-02,HU-03): agregar MovimientoService para registrar ingresos, gastos e inversiones
+| * a24b354 refactor: extraer Validaciones.exigirUsuario para reutilizarlo en los servicios
+|/  
+*   84ef587 Merge pull request #1 from refactor/clean-code-fpi12
+|\  
+| * 8afb13d refactor: reemplazar el estado String por la enumeración EstadoCompra
+| * 6bfb4a4 refactor: concentrar la validación RN-01 en el constructor de Movimiento
+| * 17f0b6a refactor: mover el filtro por mes a Movimiento.perteneceA (Move Method)
+| * 8765522 refactor: extraer métodos y renombrar variables en ComprasCreditoService.registrar
+| * 3639e5f chore: eliminar salida de depuración y comentarios que repiten el código
+|/  
+* b282e57 chore: proteger main con hook local y documentar el flujo GitHub Flow
+* d94fb98 chore: línea base inicial del MVP (dominio y servicios con 23 pruebas)
+    16	Diego Alejandro Mendoza Camargo

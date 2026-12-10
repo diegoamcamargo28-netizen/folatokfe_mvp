@@ -1,0 +1,14 @@
+$ bash scripts/ci.sh   # rama fix/bug-01-fecha-pago-anterior
+== 1/3 BUILD (javac con todas las advertencias como error) ==
+== 2/3 LINT (reglas del equipo) ==
+LINT: sin System.out en src y sin secretos en texto plano
+== 3/3 TEST ==
+-- MvpTest
+Resumen: 27 pasan, 0 fallan, 27 casos.
+-- PruebasUnitarias
+U14   | Consultar el balance con usuario nulo debe dar un mensaje claro | IAE: El usuario es obligatorio    | EXC: NullPointerException         | FALLA - DEFECTO CONOCIDO BUG-02
+Resumen PruebasUnitarias: 13 pasan, 0 fallan, 1 defectos conocidos, 14 casos.
+-- CajaNegraTest
+Resumen CajaNegraTest: 11 pasan, 0 fallan, 0 defectos conocidos, 11 casos.
+== RESULTADO: VERDE ==
+(código de salida: 0)
