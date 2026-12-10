@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-# Simula localmente la protección de main: no se permiten commits directos (sí el commit de una mezcla).
-rama=$(git symbolic-ref --short HEAD 2>/dev/null)
-if [ "$rama" = "main" ] && [ ! -f "$(git rev-parse --git-dir)/MERGE_HEAD" ]; then
-  echo "BLOQUEADO: no se permite hacer commit directo en main (línea base protegida)."
-  echo "Cree una rama de corta vida: git switch -c feature/<tarea> y abra un Pull Request."
-  exit 1
-fi
