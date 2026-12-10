@@ -1,0 +1,8 @@
+commits totales: 32
+merges (Pull Requests): 9
+commits sin contar mezclas: 23
+tags: v0.1.0 v0.1.1 
+lineas src: 329; lineas test: 253; archivos java (src+test): 23
+fechas de commit:
+     32 2026-12-01
+defectos: 2 reportados, 2 cerrados

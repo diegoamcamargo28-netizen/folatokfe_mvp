@@ -1,0 +1,11 @@
+d94fb98 | chore: línea base inicial |  [MvpTest] Resumen: 23 pasan, 0 fallan, 23 casos.
+b282e57 | chore: proteger main |  [MvpTest] Resumen: 23 pasan, 0 fallan, 23 casos.
+3639e5f | chore: eliminar salida de depuración y comentarios que repiten el código |  [MvpTest] Resumen: 23 pasan, 0 fallan, 23 casos.
+8765522 | refactor: extraer métodos y renombrar variables en ComprasCreditoService.registrar |  [MvpTest] Resumen: 23 pasan, 0 fallan, 23 casos.
+17f0b6a | refactor: mover el filtro por mes a Movimiento.perteneceA (Move Method) |  [MvpTest] Resumen: 23 pasan, 0 fallan, 23 casos.
+6bfb4a4 | refactor: concentrar la validación RN-01 en el constructor de Movimiento |  [MvpTest] Resumen: 23 pasan, 0 fallan, 23 casos.
+8afb13d | refactor: reemplazar el estado String por la enumeración EstadoCompra |  [MvpTest] Resumen: 23 pasan, 0 fallan, 23 casos.
+a24b354 | refactor: extraer Validaciones.exigirUsuario para reutilizarlo en los servicios |  [MvpTest] Resumen: 23 pasan, 0 fallan, 23 casos.
+0f801a8 | feat(HU-01,HU-02,HU-03): agregar MovimientoService para registrar ingresos, gastos e inversiones |  [MvpTest] Resumen: 23 pasan, 0 fallan, 23 casos.
+7557bed | test: cubrir MovimientoService con los casos N01 a N04 |  [MvpTest] Resumen: 27 pasan, 0 fallan, 27 casos.
+8673c5b | merge #4 |  [MvpTest] Resumen: 27 pasan, 0 fallan, 27 casos.

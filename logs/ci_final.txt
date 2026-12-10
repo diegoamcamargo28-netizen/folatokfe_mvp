@@ -1,0 +1,16 @@
+== 1/3 BUILD (javac con todas las advertencias como error) ==
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics
+== 2/3 LINT (reglas del equipo) ==
+LINT: sin System.out en src y sin secretos en texto plano
+== 3/3 TEST ==
+-- MvpTest
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics
+Resumen: 27 pasan, 0 fallan, 27 casos.
+-- PruebasUnitarias
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics
+Resumen PruebasUnitarias: 14 pasan, 0 fallan, 0 defectos conocidos, 14 casos.
+-- CajaNegraTest
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics
+Resumen CajaNegraTest: 11 pasan, 0 fallan, 0 defectos conocidos, 11 casos.
+== RESULTADO: VERDE ==
+(salida 0)
